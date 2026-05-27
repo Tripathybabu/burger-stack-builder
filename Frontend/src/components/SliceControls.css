@@ -1,0 +1,104 @@
+.controls-wrapper { display: flex; flex-direction: column; gap: 16px; }
+
+.slice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.slice-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.slice-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent, #888);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.slice-btn:hover:not(:disabled)::before { opacity: 0.15; }
+.slice-btn:hover:not(:disabled) { border-color: var(--accent, #888); transform: translateY(-2px); }
+.slice-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.sb-emoji { font-size: 1.5rem; position: relative; }
+.sb-name { font-size: 0.78rem; font-weight: 600; color: #fff; position: relative; }
+.sb-price { font-size: 0.72rem; color: #ffd700; font-weight: 700; position: relative; }
+
+.max-warning {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: #f87171;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.price-card .card-title { margin-bottom: 14px; }
+
+.quantity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.qty-label { font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.qty-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 0.15s;
+}
+
+.qty-btn:hover { background: rgba(255,140,0,0.2); }
+.qty-value { min-width: 36px; text-align: center; font-weight: 700; font-size: 1rem; }
+
+.price-breakdown {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.65);
+}
+
+.price-row.total {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffd700;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 8px;
+  margin-top: 4px;
+}
